@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-bosque: #1f4d36;
+  --color-pergamino: #fbf7ee;
+  --color-oro: #c99a2e;
+  --color-tinta: #1d1d1f;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f3ec;
+  color: var(--color-tinta);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 { letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; }
+
+/* Menú translúcido */
+.menu {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 10px;
+  background: #102a1dd9; backdrop-filter: blur(20px);
+}
+.menu a { color: #fff; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; }
+.menu a:hover { background: #ffffff22; }
+
+/* Portada */
+.hero {
+  text-align: center; color: #fff; padding: 36px 16px 56px;
+  background: radial-gradient(circle at 50% 0%, #3c7a55, #102a1d 75%);
+}
+.emblem { width: 110px; margin: 0 auto 12px; filter: drop-shadow(0 8px 16px #0008); }
+.title { font-family: var(--font-cinzel), serif; font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 700; color: #f2d98a; }
+.slogan { color: #ffffffb3; font-size: 0.95rem; }
+
+/* Tarjetas */
+.contenido { max-width: 52rem; margin: -28px auto 40px; padding: 0 12px; }
+main, article {
+  background: #fff; border-radius: 22px; box-shadow: 0 10px 30px #0000000f;
+}
+article { border: 1px solid #0000000f !important; box-shadow: none; }
+
+/* Formularios */
+input:not([type="checkbox"]):not([type="radio"]) {
+  background: #f2f2f4; border: 1px solid transparent; border-radius: 12px; padding: 10px 14px; max-width: 100%;
+}
+input:focus { outline: 2px solid var(--color-bosque); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-bosque); width: 18px; height: 18px; vertical-align: middle; }
+button {
+  background: var(--color-bosque); color: #fff; font-weight: 600;
+  border-radius: 999px; padding: 10px 20px; cursor: pointer; transition: transform .15s, filter .15s;
+}
+button:hover { filter: brightness(1.15); }
+button:active { transform: scale(.97); }
+summary { cursor: pointer; color: var(--color-bosque); font-weight: 600; }
+article details:last-of-type button { background: #c0392b; }
+
+/* Tablas */
+table { border-collapse: collapse; }
+th { color: #86868b; font-weight: 500; font-size: 0.75rem; }
+th, td { padding: 12px 6px; border-bottom: 1px solid #0000000f; }
+
+/* Podio */
+.podium { border-radius: 22px; padding: 20px; text-align: center; box-shadow: 0 10px 24px #0000001f; }
+.first { background: linear-gradient(160deg, #fdf0bd, #dcae3c); }
+.second { background: linear-gradient(160deg, #fafafa, #c3c7cd); }
+.third { background: linear-gradient(160deg, #f4d3b5, #bd7c48); }
+
+/* Centrado y márgenes de todas las páginas */
+main { padding: 28px 20px; text-align: center; }
+main > * + * { margin-top: 24px; }
+main h2 { margin-bottom: 8px; }
+main form > * + * { margin-top: 10px; }
+main .flex { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+main .flex > * { margin-top: 0; }
+main label { text-align: left; }
+article { padding: 18px; }
+article + article { margin-top: 14px; }
+
+/* Tablas a todo el ancho */
+table { width: 100%; }
+th, td { text-align: center; }
+th:nth-child(2), td:nth-child(2) { text-align: left; }
+
+/* Podio centrado */
+main > section:first-child { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px; }
+.podium { flex: 1 1 180px; max-width: 260px; margin: 0; }
+@media (min-width: 640px) {
+  .first { order: 2; padding-top: 40px; padding-bottom: 40px; }
+  .second { order: 1; }
+  .third { order: 3; }
 }
