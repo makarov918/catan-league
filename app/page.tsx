@@ -74,12 +74,6 @@ export default async function Home() {
         <h2 className="font-bold">Ranking de % de victorias</h2>
         <Table players={byWinRate} />
       </section>
-      <section>
-        <h2 className="font-bold">Rivales enfrentados</h2>
-        {byWinRate.map((p) => (
-          <p key={p.id}><b>{p.name}:</b> {p.rivals}</p>
-        ))}
-      </section>
     </main>
   );
 }
