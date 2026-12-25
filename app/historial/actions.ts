@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { adminDb, isAdmin } from "@/lib/admin";
+import { readResult } from "@/lib/partida";
 
 function back(message: string): never {
   redirect(`/historial?mensaje=${encodeURIComponent(message)}`);
@@ -9,17 +10,13 @@ function back(message: string): never {
 
 export async function editMatch(form: FormData) {
   if (!(await isAdmin())) back("Solo el administrador puede editar.");
+  const result = readResult(form);
+  if (!result) back("Revisa: jugadores distintos, un solo 1.º y puestos sin saltos.");
 
-  const players = form.getAll("players").map(String);
-  const winner = String(form.get("winner"));
-  if (players.length < 2 || players.length > 6) back("Elige entre 2 y 6 jugadores.");
-  if (!players.includes(winner)) back("El ganador debe haber participado.");
-
-  const { error } = await adminDb().rpc("save_match", {
+  const { error } = await adminDb().rpc("save_match_places", {
     p_date: String(form.get("date")),
-    p_players: players,
-    p_winner: winner,
     p_id: String(form.get("id")),
+    ...result,
   });
   back(error ? "No se pudo editar." : "Partida actualizada.");
 }

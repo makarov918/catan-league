@@ -1,6 +1,7 @@
 import { getRole } from "@/lib/admin";
 import { supabase } from "@/lib/supabase";
 import Acceso from "../../Acceso";
+import Puestos from "../../Puestos";
 import { addMatch } from "./actions";
 
 export default async function Partidas({
@@ -15,28 +16,22 @@ export default async function Partidas({
     .select("id, name")
     .eq("archived", false)
     .order("name");
+    const { count } = await supabase
+    .from("matches")
+    .select("*", { count: "exact", head: true });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
 
   return (
-    <main className="space-y-4 p-6">
+    <main>
       <h1 className="text-2xl font-bold">Registrar partida</h1>
       {mensaje && <p className="font-bold">{mensaje}</p>}
       <Acceso path="/admin/partidas" text="Si quieres registrar partidas, introduce el código." />
 
       {role && (
-        <form action={addMatch} className="space-y-3">
+        <form action={addMatch}>
           <input type="date" name="date" defaultValue={today} required />
-          <p>Marca quién jugó y quién ganó:</p>
-          {players?.map((p) => (
-            <div key={p.id} className="flex gap-4">
-              <label className="w-40">
-                <input type="checkbox" name="players" value={p.id} /> {p.name}
-              </label>
-              <label>
-                <input type="radio" name="winner" value={p.id} required /> Ganador
-              </label>
-            </div>
-          ))}
+          <p>Elige a los jugadores y su puesto:</p>
+          <Puestos key={count} players={players ?? []} />
           <button>Guardar partida</button>
         </form>
       )}

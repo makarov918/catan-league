@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminDb, getRole, isAdmin, startSession } from "@/lib/admin";
+import { readResult } from "@/lib/partida";
 
 function back(message: string): never {
   redirect(`/admin?mensaje=${encodeURIComponent(message)}`);
